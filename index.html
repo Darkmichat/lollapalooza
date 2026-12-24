@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vale de regalo festivalero</title>
-<meta name="claude:search" content="Vale de regalo en español por un pase de 3 días a Lollapalooza 2027. Una tarjeta ilustrada con un escenario al atardecer, sol, cordillera, público y confeti animado, con un botón que activa música. Es un regalo personal, no una entrada oficial. Gift voucher, tarjeta de regalo, invitación a festival.">
+<meta name="claude:search" content="Vale de regalo en español por un pase de 3 días a Lollapalooza 2027. Una tarjeta ilustrada con un escenario al atardecer, sol, cordillera, público y confeti animado, con un video musical de YouTube. Es un regalo personal, no una entrada oficial. Gift voucher, tarjeta de regalo, invitación a festival.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Outfit:wght@400;600;700&display=swap">
 <style>
@@ -35,9 +35,8 @@ h1 span{display:block}
 .dias li{flex:1;max-width:120px;padding:10px 4px;border-radius:14px;font-weight:700;line-height:1.25;background:var(--sun)}
 .dias li:nth-child(2){background:#ff8fab}
 .dias li:nth-child(3){background:#7fdcd2}
-#musica{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:18px;padding:0 22px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 17px Outfit,system-ui,sans-serif;cursor:pointer}
-#musica:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-#musica svg{width:18px;height:18px;fill:var(--sun)}
+.video{margin-top:18px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--ink)}
+.video iframe{display:block;width:100%;height:100%;border:0}
 .corte{position:relative;border-top:3px dashed #3a104055;margin:0 26px}
 .corte::before,.corte::after{content:"";position:absolute;top:-17px;width:32px;height:32px;border-radius:50%;background:var(--teal)}
 .corte::before{left:-42px}.corte::after{right:-42px}
@@ -73,7 +72,7 @@ footer{padding:16px 24px 20px;text-align:center;font-size:14px}
 <h1><span>Pase de</span><span>3 días</span></h1>
 <p class="fest">a Lollapalooza 2027</p>
 <ul class="dias"><li>Viernes<br>12 marzo</li><li>Sábado<br>13 marzo</li><li>Domingo<br>14 marzo</li></ul>
-<button id="musica" type="button" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="icono" d="M4 2v14l12-7z"/></svg><span id="rotulo">Poner música</span></button>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/6ONRf7h3Mdk?playsinline=1&amp;rel=0" title="Canción de Travis Scott en YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </div>
 <div class="corte"></div>
 <footer>Vale de regalo personal, hecho con cariño. No es una entrada oficial.</footer>
@@ -89,53 +88,6 @@ return `<g fill="${c}" stroke="${c}"><circle cx="${x}" cy="${h}" r="${r}"/><path
 $('gente').innerHTML=fila(15,272,7,'#5b1b62',0)+fila(11,290,10,'#3a1040',6);
 const col=['#ffd23f','#ff4f7b','#fff6e6','#ff8fab'];
 $('confeti').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${i*37%100}%;background:${col[i%4]};animation-duration:${7+i%6}s;animation-delay:-${i*1.7%12}s"></i>`).join('');
-
-// Música original, generada en el navegador (sin archivos de audio)
-let ctx,sal,ruido,reloj,paso=0,prox=0,suena=false;
-const T=60/122/4, hz=n=>440*2**((n-69)/12);
-const acordes=[[57,60,64],[53,57,60],[48,55,64],[55,59,62]], bajos=[33,29,36,31];
-const mel=[76,0,0,72,0,0,74,0,76,0,79,0,76,0,74,0, 72,0,0,69,0,0,72,0,74,0,72,0,69,0,0,0,
- 76,0,0,79,0,0,81,0,79,0,76,0,79,0,0,0, 74,0,0,74,0,76,0,74,0,71,0,74,0,0,0,0];
-function nota(f,t,d,v,tipo,corte){
-const o=ctx.createOscillator(),q=ctx.createBiquadFilter(),g=ctx.createGain();
-o.type=tipo;o.frequency.value=f;q.type='lowpass';q.frequency.value=corte;
-g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-o.connect(q).connect(g).connect(sal);o.start(t);o.stop(t+d+.02)}
-function bombo(t){
-const o=ctx.createOscillator(),g=ctx.createGain();
-o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
-g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);
-o.connect(g).connect(sal);o.start(t);o.stop(t+.3)}
-function golpe(t,d,v,tipo,f){
-const b=ctx.createBufferSource(),q=ctx.createBiquadFilter(),g=ctx.createGain();
-b.buffer=ruido;q.type=tipo;q.frequency.value=f;
-g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-b.connect(q).connect(g).connect(sal);b.start(t);b.stop(t+d)}
-function tocar(p,t){
-const k=p%64,c=k>>4,b=k%16,vuelta=p>>6;
-if(b%4===0)bombo(t);
-if(b%8===4)golpe(t,.16,.28,'bandpass',1700);
-if(b%4===2)golpe(t,.05,.16,'highpass',7500);
-if(b%4===2||b===7||b===15)nota(hz(bajos[c]+12),t,.2,.3,'sawtooth',420);
-if([0,3,6,10,13].includes(b))acordes[c].forEach(n=>nota(hz(n),t,.24,.07,'sawtooth',1900));
-if(vuelta>0&&mel[k])nota(hz(mel[k]),t,.34,.15,'square',2600)}
-function agenda(){while(prox<ctx.currentTime+.25){tocar(paso++,prox);prox+=T}}
-function parar(){clearInterval(reloj);if(ctx)ctx.suspend();suena=false;pinta()}
-function pinta(){
-$('icono').setAttribute('d',suena?'M3 2h4v14H3zM11 2h4v14h-4z':'M4 2v14l12-7z');
-$('rotulo').textContent=suena?'Pausar música':'Poner música';
-$('musica').setAttribute('aria-pressed',suena)}
-$('musica').addEventListener('click',async()=>{
-if(suena)return parar();
-if(!ctx){
-ctx=new (window.AudioContext||window.webkitAudioContext)();
-const comp=ctx.createDynamicsCompressor();sal=ctx.createGain();sal.gain.value=.6;
-sal.connect(comp).connect(ctx.destination);
-ruido=ctx.createBuffer(1,ctx.sampleRate/2,ctx.sampleRate);
-const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-prox=ctx.currentTime+.08}
-await ctx.resume();suena=true;pinta();agenda();reloj=setInterval(agenda,60)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&suena)parar()});
 }
 </script>
 </body>
