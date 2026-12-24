@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vale de regalo festivalero</title>
-<meta name="claude:search" content="Vale de regalo en español por un pase de 3 días a Lollapalooza 2027. Empieza con una caja de regalo y un botón que abre una tarjeta ilustrada con un escenario al atardecer, sol, cordillera, público y confeti animado, con un video musical de YouTube. Es un regalo personal, no una entrada oficial. Gift voucher, tarjeta de regalo, invitación a festival.">
+<meta name="claude:search" content="Vale de regalo en español por un pase de 3 días a Lollapalooza 2027. Empieza con una caja de regalo y un botón que, tras una cuenta regresiva de 5 segundos, abre una tarjeta ilustrada con un escenario al atardecer, sol, cordillera, público y confeti animado, con un video musical de YouTube. Es un regalo personal, no una entrada oficial. Gift voucher, tarjeta de regalo, invitación a festival.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Outfit:wght@400;600;700&display=swap">
 <style>
@@ -37,6 +37,12 @@ article svg{display:block;width:100%;height:auto}
 article{animation:entra .6s cubic-bezier(.2,1.4,.4,1)}
 @keyframes entra{from{transform:scale(.6) rotate(-5deg);opacity:0}}
 h1:focus{outline:0}
+#cuenta{font:400 clamp(24px,6.6vw,34px)/1.15 Chango,Impact,sans-serif;margin:4px 0 0}
+#num{display:block;font-size:84px;line-height:1.1;color:var(--pink)}
+.espera>svg,.espera .corte,.espera footer,.espera .txt>:not(#cuenta):not(.video){display:none}
+article:not(.espera) #cuenta{display:none}
+article.listo{animation:abre .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes abre{from{transform:scale(.8) rotate(-3deg)}}
 .txt{padding:22px 24px 26px;text-align:center}
 .txt p{margin:0}
 .vale{font-size:20px;font-weight:600}
@@ -65,7 +71,7 @@ footer{padding:16px 24px 20px;text-align:center;font-size:14px}
 <h2>Tienes un regalo</h2>
 <button id="abrir" type="button">Abrir regalo</button>
 </section>
-<article id="pase" hidden>
+<article id="pase" class="espera" hidden>
 <svg viewBox="0 0 520 320" role="img" aria-label="Escenario de festival al atardecer frente a la cordillera, con público bailando">
 <defs>
 <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f7b"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
@@ -89,6 +95,7 @@ footer{padding:16px 24px 20px;text-align:center;font-size:14px}
 <g id="gente"></g>
 </svg>
 <div class="txt">
+<p id="cuenta" role="status">Tu regalo se abre en <span id="num">5</span></p>
 <p class="vale">Válido por un</p>
 <h1 tabindex="-1"><span>Pase de</span><span>3 días</span></h1>
 <p class="fest">a Lollapalooza 2027</p>
@@ -112,7 +119,11 @@ $('confeti').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${i*37%100}
 $('abrir').addEventListener('click',()=>{
 $('video').src=$('video').dataset.src;
 $('portada').hidden=true;$('pase').hidden=false;
-scrollTo(0,0);document.querySelector('h1').focus({preventScroll:true})});
+scrollTo(0,0);
+let n=5;const r=setInterval(()=>{
+if(--n)return $('num').textContent=n;
+clearInterval(r);$('pase').className='listo';
+scrollTo(0,0);document.querySelector('h1').focus({preventScroll:true})},1000)});
 }
 </script>
 </body>
