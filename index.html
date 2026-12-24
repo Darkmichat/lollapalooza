@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vale de regalo festivalero</title>
-<meta name="claude:search" content="Vale de regalo en español por un pase de 3 días a Lollapalooza 2027. Una tarjeta ilustrada con un escenario al atardecer, sol, cordillera, público y confeti animado, con un video musical de YouTube. Es un regalo personal, no una entrada oficial. Gift voucher, tarjeta de regalo, invitación a festival.">
+<meta name="claude:search" content="Vale de regalo en español por un pase de 3 días a Lollapalooza 2027. Empieza con una caja de regalo y un botón que abre una tarjeta ilustrada con un escenario al atardecer, sol, cordillera, público y confeti animado, con un video musical de YouTube. Es un regalo personal, no una entrada oficial. Gift voucher, tarjeta de regalo, invitación a festival.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Outfit:wght@400;600;700&display=swap">
 <style>
@@ -25,6 +25,18 @@ article svg{display:block;width:100%;height:auto}
 .luz{animation:luz 3s ease-in-out infinite alternate}
 .luz.b{animation-delay:-1.5s}
 @keyframes luz{from{opacity:.2}to{opacity:.6}}
+[hidden]{display:none!important}
+#portada{position:relative;text-align:center;color:#fff;width:min(100%,420px)}
+#portada svg{display:block;width:min(74%,290px);height:auto;margin:0 auto 22px;overflow:visible}
+#portada h2{font:400 clamp(32px,9vw,46px)/1.08 Chango,Impact,sans-serif;margin:0 0 26px}
+#abrir{min-height:60px;padding:0 36px;border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:700 21px Outfit,system-ui,sans-serif;box-shadow:0 7px 0 #07686b;cursor:pointer}
+#abrir:active{transform:translateY(5px);box-shadow:0 2px 0 #07686b}
+#abrir:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.caja{animation:salta 1.8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes salta{0%,60%,100%{transform:none}70%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+article{animation:entra .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes entra{from{transform:scale(.6) rotate(-5deg);opacity:0}}
+h1:focus{outline:0}
 .txt{padding:22px 24px 26px;text-align:center}
 .txt p{margin:0}
 .vale{font-size:20px;font-weight:600}
@@ -44,7 +56,16 @@ footer{padding:16px 24px 20px;text-align:center;font-size:14px}
 </style>
 <main>
 <div id="confeti" aria-hidden="true"></div>
-<article>
+<section id="portada">
+<svg viewBox="0 0 290 260" aria-hidden="true"><ellipse cx="145" cy="250" rx="125" ry="10" fill="#07686b"/>
+<g class="caja"><path fill="#ff4f7b" d="M35 112h220v128q0 10-10 10H45q-10 0-10-10z"/><path fill="#d93466" d="M35 112h220v18H35z"/>
+<rect x="20" y="72" width="250" height="46" rx="8" fill="#ff6f93"/><path fill="#ffd23f" d="M123 72h44v178h-44z"/><path fill="#e6b41f" d="M123 118h44v12h-44z"/>
+<path fill="#ffd23f" d="M145 72Q60 74 62 32 66-4 104 14q30 14 41 58Q156 28 186 14q38-18 42 18 2 42-83 40z"/>
+<path fill="#e6b41f" d="M136 62Q84 62 84 38q4-18 22-6 20 12 30 30zM154 62q52 0 52-24-4-18-22-6-20 12-30 30z"/><rect x="128" y="52" width="34" height="28" rx="9" fill="#fff0a8"/></g></svg>
+<h2>Tienes un regalo</h2>
+<button id="abrir" type="button">Abrir regalo</button>
+</section>
+<article id="pase" hidden>
 <svg viewBox="0 0 520 320" role="img" aria-label="Escenario de festival al atardecer frente a la cordillera, con público bailando">
 <defs>
 <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f7b"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
@@ -69,10 +90,10 @@ footer{padding:16px 24px 20px;text-align:center;font-size:14px}
 </svg>
 <div class="txt">
 <p class="vale">Válido por un</p>
-<h1><span>Pase de</span><span>3 días</span></h1>
+<h1 tabindex="-1"><span>Pase de</span><span>3 días</span></h1>
 <p class="fest">a Lollapalooza 2027</p>
 <ul class="dias"><li>Viernes<br>12 marzo</li><li>Sábado<br>13 marzo</li><li>Domingo<br>14 marzo</li></ul>
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/6ONRf7h3Mdk?playsinline=1&amp;rel=0" title="Canción de Travis Scott en YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="video"><iframe id="video" data-src="https://www.youtube-nocookie.com/embed/6ONRf7h3Mdk?autoplay=1&amp;playsinline=1&amp;rel=0" title="Canción de Travis Scott en YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </div>
 <div class="corte"></div>
 <footer>Vale de regalo personal, hecho con cariño. No es una entrada oficial.</footer>
@@ -88,6 +109,10 @@ return `<g fill="${c}" stroke="${c}"><circle cx="${x}" cy="${h}" r="${r}"/><path
 $('gente').innerHTML=fila(15,272,7,'#5b1b62',0)+fila(11,290,10,'#3a1040',6);
 const col=['#ffd23f','#ff4f7b','#fff6e6','#ff8fab'];
 $('confeti').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${i*37%100}%;background:${col[i%4]};animation-duration:${7+i%6}s;animation-delay:-${i*1.7%12}s"></i>`).join('');
+$('abrir').addEventListener('click',()=>{
+$('video').src=$('video').dataset.src;
+$('portada').hidden=true;$('pase').hidden=false;
+scrollTo(0,0);document.querySelector('h1').focus({preventScroll:true})});
 }
 </script>
 </body>
